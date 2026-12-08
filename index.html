@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Product Passport</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, factual product passport read on a phone in a shop or a warehouse
+   IDEA: a passport booklet: a deep cover band, then numbered pages (the 5 green sections of the sheet)
+   PICTURE: the passport cover with model, name and serial set large; the section index below it
+   COLOUR and TYPE: oxford blue cover, white pages, green section numbers from the sheet; Red Hat Display + Text
+   LAYOUT: one column, 680px max, sticky section chips, collapsible sections */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f9,#070f26);--page:light-dark(#fff,#0e1a3a);--ink:light-dark(#0b1f4b,#eef2fb);--mute:light-dark(#5a6684,#9fb0d4);--line:light-dark(#e2e7f0,#1f2d55);--cover:#0b1f4b;--green:light-dark(#3d7f22,#8fd46a);--greenbg:light-dark(#eaf4e3,#15301a);--link:light-dark(#1554c4,#8ab4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+h1,h2,.disp{font-family:"Red Hat Display","Red Hat Text",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{background:var(--cover);color:#fff;padding:28px 0 26px}
+.kicker{font-size:14px;color:#b9c6e6;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.kicker svg{flex:none}
+.cover h1{font-size:clamp(30px,8vw,44px);line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
+.ids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid #2b3f72}
+.ids div{font-size:13px;color:#b9c6e6}
+.ids b{display:block;font:700 18px "Red Hat Display",sans-serif;color:#fff;overflow-wrap:anywhere}
+.dl{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:20px;min-height:48px;padding:0 18px;border-radius:12px;background:#fff;color:#0b1f4b;font-weight:700;font-size:15px;text-decoration:none}
+.dl:focus-visible{outline:3px solid #8ab4ff;outline-offset:2px}
+.dlmsg{margin:8px 0 0;min-height:1em;font-size:14px;color:#d6def2;text-align:center}
+.dlmsg:empty{display:none}
+.pdf .dlmsg,.pdf .dl,.pdf .nav,.pdf .tools,.pdf .chev{display:none}
+.pdf .cover{padding-bottom:22px}.pdf main{padding-top:16px}
+</style>
+<header class="cover"><div class="wrap">
+  <p class="kicker"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 17h9" stroke="currentColor" stroke-width="2"/></svg><span id="dtitle"></span></p>
+  <h1 id="name"></h1>
+  <div class="ids">
+    <div>Model<b id="model"></b></div>
+    <div>Serial number<b id="sn"></b></div>
+  </div>
+  <a class="dl" id="dl" href="files/full-page.pdf" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download full page (PDF)</a>
+  <p class="dlmsg" id="dlmsg" aria-live="polite"></p>
+</div></header>
+
+<style>
+.nav{background:var(--bg);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;background:var(--page);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.chips a span{font:700 13px "Red Hat Display",sans-serif;color:var(--green)}
+.chips a:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.tools{display:flex;justify-content:flex-end;padding:12px 0 0}
+.tools button{min-height:40px;padding:0 4px;background:none;border:0;color:var(--link);font:500 14px "Red Hat Text",sans-serif;cursor:pointer}
+</style>
+<nav class="nav" aria-label="Sections"><div class="wrap"><div class="chips" id="chips"></div></div></nav>
+<div class="wrap tools"><button id="all" type="button">Expand all</button></div>
+
+<style>
+main{padding:4px 0 40px}
+.sec{background:var(--page);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;scroll-margin-top:12px}
+.sec>summary{list-style:none;display:grid;grid-template-columns:40px minmax(0,1fr) 24px;align-items:center;gap:12px;padding:16px;cursor:pointer;min-height:64px}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary:focus-visible{outline:3px solid var(--link);outline-offset:-3px}
+.no{width:40px;height:40px;border-radius:50%;background:var(--greenbg);color:var(--green);display:grid;place-items:center;font:700 18px "Red Hat Display",sans-serif}
+.sec h2{font-size:19px;line-height:1.2;margin:0}
+.sec small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.chev{transition:transform .2s;color:var(--mute)}
+.sec[open] .chev{transform:rotate(180deg)}
+.sub{background:var(--greenbg);color:var(--green);font-weight:700;font-size:14px;padding:8px 16px;margin:0}
+.sub2{color:var(--mute);font-weight:700;font-size:14px;padding:12px 16px 0;margin:0}
+.it{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 16px;padding:12px 16px;border-top:1px solid var(--line)}
+.sub+.it,.sub2+.it{border-top:0}
+.k{color:var(--mute);font-size:14px;line-height:1.4;white-space:pre-line}
+.v{font-weight:500;white-space:pre-line;overflow-wrap:anywhere}
+.v img{display:block;max-width:160px;max-height:120px;background:#fff;border-radius:6px;padding:6px;margin-top:2px}
+.v a,.lk{color:var(--link)}
+a.lk{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);min-height:56px;text-decoration:none}
+a.lk:hover{background:light-dark(#f4f7fd,#13214a)}
+a.lk:focus-visible{outline:3px solid var(--link);outline-offset:-3px}
+.lk b{display:block;font-weight:500;color:var(--ink)}
+.lk i{display:block;font-style:normal;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.go{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;white-space:nowrap}
+.tag{font-size:11px;font-weight:700;padding:2px 6px;border-radius:4px;background:var(--link);color:var(--page)}
+@media(max-width:520px){.it{grid-template-columns:minmax(0,1fr)}.k{font-size:13px}}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:8px 0 32px}
+</style>
+<main class="wrap" id="main"></main>
+<footer class="wrap" id="foot"></footer>
+
+<script>
+{
+const D={"title": "Digital Product Passport", "secs": [{"t": "Spec. Overview", "r": "2", "items": [{"k": "Manufacturer", "v": "Micro-Star International Co., Ltd."}, {"k": "URL", "u": "http://www.msi.com/", "v": "www.msi.com"}, {"k": "Address", "v": "No.69, Lide Street, Zhonghe District, New Taipei City 235"}, {"k": "For any support regarding the EU General Product Safety Regulation (GPSR), please contact", "v": ["MSI Computer Europe B.V.", {"t": "msi.gm/gpsr", "u": "https://msi.gm/gpsr"}, "Churchilllaan 202, 5705 BK Helmond, the Netherlands"]}, {"k": "Model Name", "v": "MS-13Q4"}, {"k": "Marketing Name", "v": "Prestige 13 AI+ A3MG"}, {"k": "Serial Number", "v": "12345678"}, {"k": "Gross Weight (kg)", "v": "2.1"}, {"k": "Net Weight (kg)", "v": "1.5"}, {"k": "Dimension (WxDxH)", "v": "299 x 210 x 15.9"}, {"k": "Battery", "v": "4-Cell\n65 Whrs"}, {"k": "PSU", "v": "Adaptor 65W"}, {"k": "CN Code", "v": "8471300000"}, {"k": "Detail Product Spec.", "u": "https://www.msi.com/Laptop/Raider-18-Max-HX-A2WX/Specification"}]}, {"t": "Battery information", "r": "19", "items": [{"k": "Mfg. Name", "v": "Atemitech Corporation"}, {"k": "Mfg. Trade Mark", "img": "img/battery-trademark.png"}, {"k": "Model", "v": "BTY-M5A"}, {"k": "Type", "v": "Li-ion"}, {"k": "Capacity (Wh)", "v": "65"}, {"k": "Mfg Date", "v": "2026.09"}, {"k": "Weight (kg)", "v": "0.248"}, {"k": "Origin", "v": "China"}, {"k": "Fire Extinguisher", "v": "Class D"}, {"k": "Heavy Metals", "v": "Free"}, {"k": "Critical raw materials\n(>0.1% w/w)", "v": "1,3-Propanesultone\nCAS No:1120-71-4"}, {"k": "Separate collection symbol", "img": "img/weee-battery.png"}]}, {"t": "Sustainability Information", "r": "32", "items": [{"h": "Life Cycle Assessment"}, {"k": "Carbon Footprint (KgCO2eq)", "v": "373"}, {"k": "Product Life Time (years)", "v": "4"}, {"k": "Manufacturing (%)", "v": "76.54"}, {"k": "Use (%)", "v": "7.19"}, {"k": "Transportation (%)", "v": "15.87"}, {"k": "End of Life (%)", "v": "0.4"}, {"k": "Methodology & Calculation", "v": "PAIA"}, {"k": "View report", "u": "https://storage-asset.msi.com/global/pdf/csr/MS-26U2-824142462690.pdf"}, {"h": "Plastic Recycled Content"}, {"k": "Post-Consumer Recycled Plastic (%)\n(Based on the total plastic weight in the product per EPEAT methodology.)", "v": "11%"}, {"h": "Component Recycled Content"}, {"k": "Chassis-B Side (%)", "v": "50%"}, {"k": "Chassis-D side (%)", "v": "35%"}, {"k": "Paper Packaging (%)", "v": "93%"}]}, {"t": "Product Support", "r": "68", "items": [{"h": "Compliance Information"}, {"k": "EU regulation notice", "u": "files/eu-regulation-notice.pdf", "f": "PDF"}, {"k": "Declaration of Conformity", "u": "https://tw.msi.com/Laptop/Stealth-16-AI-Plus-B3WX/support?sub_product=Stealth-16-AIplussign-B3WH"}, {"k": "EU Data Act Statement", "u": "https://csr.msi.com/global/eu-data-act-statement"}, {"k": "EU GPSR Compliance", "u": "https://csr.msi.com/global/eu-gpsr-compliance"}, {"k": "EU PPWR Statement", "u": "https://csr.msi.com/global/eu-ppwr-statement"}, {"k": "GARAN Label", "u": "files/garan-label.jpg", "f": "JPG"}, {"h": "Service Information"}, {"k": "Product Service & Warranty", "u": "https://www.msi.com/support/download"}, {"k": "Service Center", "u": "https://www.msi.com/support/technical_details/how-to-send-my-product-for-repair-service"}, {"k": "Service Hotline", "u": "https://www.msi.com/page/hot-line"}, {"k": "Upgradeability & Reparability", "u": "https://www.msi.com/support/technical_details/Eco_Friendly_Parts_Ordering"}, {"k": "Spare Parts Ordering", "u": "https://www.msi.com/support/technical_details/Eco_Friendly_Parts_Ordering"}, {"h": "Product update information"}, {"k": "Software updates-Drivers", "u": "https://www.msi.com/support/download"}, {"k": "Software updates-Windows OS", "u": "https://www.msi.com/faq/faq-8791"}, {"k": "Software updates-EOL Windows OS", "u": "https://www.msi.com/faq/faq-11016"}, {"h": "Product Documentation"}, {"k": "User Manual", "u": "https://download-2.msi.com/archive/mnu_exe/nb/MS-2631_MS-2632_v1.0_English.pdf"}, {"k": "Service Guide", "u": "https://storage-asset.msi.com/global/pdf/ServiceGuide_MS-14U2_MS-26U2_v1.0_English_0612.pdf"}]}, {"t": "Product parameters", "r": "89", "items": [{"h": "Durability and Reliability"}, {"k": "Warranty (years)", "v": "3"}, {"k": "MTBF (hours)", "v": "18,000"}, {"k": "Operation Temp. (℃)", "v": "0~40"}, {"k": "Operation Humidity (%RH)", "v": "85%"}, {"k": "Transit Drop (cm)", "v": "60"}, {"k": "Altitude (ft)", "v": "MIL-STD-810G"}, {"k": "Shock", "v": "MIL-STD-810G"}, {"k": "Vibration", "v": "MIL-STD-810G"}, {"k": "Salt Fog", "v": "MIL-STD-810G"}, {"k": "Sand and Dust", "v": "MIL-STD-810G"}, {"h": "Presence of substances of concern"}, {"k": "REACH & SVHC", "u": "https://csr.msi.com/global/product-chemical-management"}, {"k": "SCIP No.", "v": "d1f7d0af-257b-4f65-b187-dbae8891e64c"}, {"h": "Resource consumption"}, {"k": "Energy", "u": "https://storage-asset.msi.com/global/pdf/csr/MS-14L1.pdf"}, {"h": "End of Life"}, {"h2": "Product disposal"}, {"k": "Reuse & Recycle rate(%, Estimated value)", "v": "70%"}, {"k": "Energy recovery rate(%, Estimated value)", "v": "10%"}, {"k": "Landfill rate(%, Estimated value)", "v": "20%"}, {"k": "Separate collection symbol", "img": "img/weee-product.png"}, {"k": "Storage Reset and Data Sanitization", "u": "https://www.msi.com/support/technical_details/Data_Sanitization_SOP"}, {"k": "Product Recycling Service", "u": "https://csr.msi.com/global/pevn_ewaste"}, {"h": "Product Award"}, {"k": "Energy STAR", "u": "https://www.energystar.gov/productfinder/product/certified-computers/details/4572945"}, {"k": "EPEAT", "u": "https://www.epeat.net/v2/product-details/a289785855204bd2906fa986d92e5f6c?backUrl=%2Fproduct-finder%3FrefinementList%255Bversion%255D%255B0%255D%3D2%26refinementList%255Bcategory%255D%255B0%255D%3DComputers%2520%2526%2520Displays%26refinementList%255Bmfr%255D%255B0%255D%3DMicro-Star%2520International%2520%2528MSI%2529"}, {"k": "TCO", "u": "https://tcocertified.com/product-finder/?category=Notebooks&brand=MSI"}]}]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ids=["spec","battery","sustainability","support","parameters"];
+const all=D.secs.flatMap(s=>s.items);
+const find=k=>(all.find(i=>i.k===k)||{}).v||"";
+$("dtitle").textContent=D.title;
+$("name").textContent=find("Marketing Name");
+$("model").textContent=find("Model Name");
+$("sn").textContent=find("Serial Number");
+document.title=find("Marketing Name")+" · "+D.title;
+
+const host=u=>{try{return new URL(u,location.href).hostname.replace(/^www\./,"")}catch(e){return ""}};
+const linkRow=i=>{
+  const sub=i.f?`Attachment · ${esc(i.u.split("/").pop())}`:esc(i.v||host(i.u));
+  return `<a class="lk" href="${esc(i.u)}" target="_blank" rel="noopener"><span><b>${esc(i.k)}</b><i>${sub}</i></span><span class="go">${i.f?`<span class="tag">${esc(i.f)}</span>`:""}Open<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span></a>`;
+};
+const val=i=>{
+  if(Array.isArray(i.v))return i.v.map(p=>typeof p==="string"?esc(p):`<a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t)}</a>`).join("\n");
+  let s=esc(i.v||"");
+  if(i.img)s+=`<img src="${esc(i.img)}" alt="${esc(i.k)}">`;
+  return s||"—";
+};
+const item=i=>i.h?`<p class="sub">${esc(i.h)}</p>`:i.h2?`<p class="sub2">${esc(i.h2)}</p>`:(i.u&&!Array.isArray(i.v)&&!/^www\./.test(i.v||""))?linkRow(i):
+  `<div class="it"><div class="k">${esc(i.k)}</div><div class="v">${i.u?`<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.v)}</a>`:val(i)}</div></div>`;
+
+$("chips").innerHTML=D.secs.map((s,n)=>`<a href="#${ids[n]}"><span>${n+1}</span>${esc(s.t)}</a>`).join("");
+$("main").innerHTML=D.secs.map((s,n)=>{
+  const cnt=s.items.filter(i=>i.k).length, lk=s.items.filter(i=>i.u).length;
+  return `<details class="sec" id="${ids[n]}" open><summary><span class="no">${n+1}</span><span><h2>${esc(s.t)}</h2><small>${cnt} items${lk?` · ${lk} links`:""}</small></span><svg class="chev" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></summary>${s.items.map(item).join("")}</details>`;
+}).join("");
+$("foot").textContent=find("Manufacturer");
+
+const open=id=>{const el=$(id);if(el){el.open=true;el.scrollIntoView({behavior:"auto",block:"start"})}};
+$("chips").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();const id=a.getAttribute("href").slice(1);open(id);try{history.replaceState(null,"","#"+id)}catch(_){}});
+const secs=[...document.querySelectorAll(".sec")];
+const sync=()=>{$("all").textContent=secs.every(s=>s.open)?"Collapse all":"Expand all"};
+secs.forEach(s=>s.addEventListener("toggle",sync));
+$("all").addEventListener("click",()=>{const o=!secs.every(s=>s.open);secs.forEach(s=>s.open=o);sync()});
+const h=location.hash.slice(1);if(ids.includes(h))open(h);
+addEventListener("hashchange",()=>{const x=location.hash.slice(1);if(ids.includes(x))open(x)});
+sync();
+
+const dlA=$("dl"),msg=$("dlmsg");let dl=null,blob=null;
+const getBlob=()=>fetch(dlA.getAttribute("href")).then(r=>{if(!r.ok)throw 0;return r.blob()});
+if(window.claude&&typeof window.claude.use==="function"){
+  window.claude.use("downloads").then(n=>{dl=n;if(n)getBlob().then(b=>{blob=b}).catch(()=>{})}).catch(()=>{});
+}
+dlA.addEventListener("click",async e=>{
+  if(!dl)return;
+  e.preventDefault();
+  msg.textContent="Preparing PDF…";
+  try{
+    const data=blob||await getBlob();
+    await dl.save({filename:"Prestige 13 AI+ A3MG - Digital Product Passport.pdf",data});
+    msg.textContent="PDF saved.";
+  }catch(err){
+    const c=err&&err.code;
+    msg.textContent=c==="declined"?"Download cancelled.":c==="rate_limited"?"Please wait a moment and try again.":c==="host_unavailable"?"This app can't save files. Open the page in your phone's browser to download.":"Download isn't available here. Please try again in a browser.";
+  }
+});
+}
+</script>
+</body>
+</html>
