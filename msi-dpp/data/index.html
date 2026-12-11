@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSI 產品數位護照</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Red+Hat+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm corporate sustainability page, mostly read on a phone after scanning a code
+   IDEA: the sheet's own story in order: circular economy, what a DPP is, what it records, the data itself
+   PICTURE: the two supplied illustrations, then the carbon donut and power bars drawn live from the sheet's numbers
+   COLOUR and TYPE: pale sky ground from the artwork, deep navy ink, teal accent; chart colours as in the sheet; Noto Sans TC + Red Hat Display figures
+   LAYOUT: bands, 1120px content, two or three columns above 860px, one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f4f8fc,#071022);--sky:light-dark(#e3eef9,#0c1a36);--card:light-dark(#fff,#0f2042);--ink:light-dark(#0b1f4b,#eaf1fb);--mute:light-dark(#4f5f80,#a3b4d6);--line:light-dark(#dbe5f1,#1f3360);--teal:light-dark(#0f8fa0,#4fd3e0);--tealbg:light-dark(#dff4f6,#0d3340)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(40px,6vw,80px) 0}
+h1,h2,h3{line-height:1.25;text-wrap:balance;margin:0;font-weight:900}
+h1{font-size:clamp(32px,5.6vw,52px)}
+h2{font-size:clamp(26px,4.4vw,38px)}
+.txt{max-width:46em;margin:16px 0 0}
+img{max-width:100%;height:auto;display:block}
+.fig{font-family:"Red Hat Display","Noto Sans TC",sans-serif;font-weight:900}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.head{background:linear-gradient(180deg,var(--sky),var(--bg));padding:clamp(28px,5vw,52px) 0 8px}
+.head span{display:inline-block;font-size:14px;font-weight:700;color:var(--teal);background:var(--tealbg);padding:4px 12px;border-radius:999px;margin-bottom:12px}
+</style>
+<header class="head"><div class="wrap"><span>Digital Product Passport</span><h1>MSI 產品數位護照</h1></div></header>
+
+<style>
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.grp>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;min-height:56px;font-weight:900;font-size:17px;background:light-dark(#e6f2dd,#173219);color:light-dark(#2f6a1c,#9fdc7c)}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary::after{content:"";width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+.grp[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.grp h4{margin:0;padding:8px 18px;font-size:14px;color:var(--teal);background:var(--tealbg)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:9px 18px;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+.grp h4+.row{border-top:0}
+.row b{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row a{font-weight:700;text-decoration:none;white-space:nowrap;color:var(--teal)}
+.row a::after{content:" ↗"}
+.charts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.panel h3{font-size:17px;letter-spacing:.02em;color:var(--mute);text-align:center}
+.legend{list-style:none;margin:12px 0 4px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:14px}
+.legend li{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{width:11px;height:11px;border-radius:2px}
+.donut{display:grid;grid-template-columns:minmax(0,220px) auto;justify-content:center;align-items:center;gap:20px}
+.donut svg{width:100%;height:auto}
+.total{text-align:center}
+.total .fig{font-size:clamp(40px,6vw,52px);line-height:1;display:block}
+.bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;height:230px;margin-top:20px;border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bar b{font-size:14px;color:#2f5fc0;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.bar span{width:72%;background:linear-gradient(#4f80d6,#3563b8);border-radius:4px 4px 0 0;min-height:3px}
+.blabels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px;font-size:13px;line-height:1.35;text-align:center;color:var(--mute)}
+@media(max-width:860px){.groups,.charts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.donut{grid-template-columns:minmax(0,1fr)}.donut svg{max-width:210px;margin:0 auto}.blabels{font-size:12px}}
+</style>
+<section class="band" style="padding-top:24px"><div class="wrap">
+  <div class="groups" id="groups"></div>
+  <div class="charts">
+    <div class="panel">
+      <h3>CARBON FOOTPRINT</h3>
+      <ul class="legend" id="legend"></ul>
+      <div class="donut">
+        <svg viewBox="0 0 200 200" id="donut" role="img"></svg>
+        <div class="total"><span class="fig" id="cf"></span>kgCO₂eq</div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Power consumptions</h3>
+      <div class="bars" id="bars"></div>
+      <div class="blabels" id="blabels"></div>
+    </div>
+  </div>
+</div></section>
+
+<script>
+{
+const G=[{"t": "Sustainability Information", "items": [{"h": "Life Cycle Assessment"}, {"k": "Carbon Footprint (kgCO₂eq)", "v": "373"}, {"k": "Product Life Time (years)", "v": "4"}, {"k": "Manufacturing (%)", "v": "76.54"}, {"k": "Use (%)", "v": "7.19"}, {"k": "Transportation (%)", "v": "15.87"}, {"k": "End of Life (%)", "v": "0.40"}, {"k": "Methodology & Calculation", "v": "PAIA"}, {"h": "Plastic Recycled Content"}, {"k": "Post-Consumer Recycled Plastic (%) (Based on the total plastic weight in the product per EPEAT methodology.)", "v": "11%"}, {"h": "Component Recycled Content"}, {"k": "Chassis-B Side (%)", "v": "50%"}, {"k": "Chassis-D side (%)", "v": "35%"}, {"k": "Paper Packaging (%)", "v": "93%"}, {"h": "Packaging Information"}, {"k": "Packaging Recycling Service", "u": "https://csr.msi.com/global/pevn_ewaste"}, {"k": "Heavy Metals", "v": "Free"}]}, {"t": "Product Support", "items": [{"h": "Compliance Information"}, {"k": "EU Data Act Statement", "u": "https://csr.msi.com/global/eu-data-act-statement"}, {"k": "EU GPSR Compliance", "u": "https://csr.msi.com/global/eu-gpsr-compliance"}, {"k": "EU PPWR Statement", "u": "https://csr.msi.com/global/eu-ppwr-statement"}, {"h": "Service Information"}, {"k": "Product Service & Warranty", "u": "https://www.msi.com/support/download"}, {"k": "Service Center", "u": "https://www.msi.com/support/technical_details/how-to-send-my-product-for-repair-service"}, {"k": "Service Hotline", "u": "https://www.msi.com/page/hot-line"}, {"h": "Product update information"}, {"k": "Software updates-Drivers", "u": "https://www.msi.com/support/download"}, {"k": "Software updates-Windows OS", "u": "https://www.msi.com/faq/faq-8791"}, {"k": "Software updates-EOL Windows OS", "u": "https://www.msi.com/faq/faq-11016"}]}, {"t": "Product parameters", "items": [{"h": "Durability and Reliability"}, {"k": "Warranty (years)", "v": "3"}, {"k": "MTBF (hours)", "v": "18,000"}, {"k": "Operation Temp. (℃)", "v": "0~40"}, {"k": "Operation Humidity (%RH)", "v": "85%"}, {"k": "Transit Drop (cm)", "v": "60"}, {"h": "Presence of substances of concern"}, {"k": "REACH & SVHC", "u": "https://csr.msi.com/global/product-chemical-management"}, {"h": "End of Life"}, {"k": "Storage Reset and Data Sanitization", "u": "https://www.msi.com/support/technical_details/Data_Sanitization_SOP"}, {"k": "Product Recycling Service", "u": "https://csr.msi.com/global/pevn_ewaste"}, {"h": "Product Award"}, {"k": "Energy STAR", "u": "https://www.energystar.gov/productfinder/product/certified-computers/details/4572945"}, {"k": "EPEAT", "u": "https://www.epeat.net/v2/product-details/a289785855204bd2906fa986d92e5f6c?backUrl=%2Fproduct-finder%3FrefinementList%255Bversion%255D%255B0%255D%3D2%26refinementList%255Bcategory%255D%255B0%255D%3DComputers%2520%2526%2520Displays%26refinementList%255Bmfr%255D%255B0%255D%3DMicro-Star%2520International%2520%2528MSI%2529"}, {"k": "TCO", "u": "https://tcocertified.com/product-finder/?category=Notebooks&brand=MSI"}, {"h": "Power consumption"}, {"k": "Calculated Annual Typical Energy Consumption (Kwh/year)", "v": "22.25"}, {"k": "Lowest Power State (Watts)", "v": "0.02"}, {"k": "Power Standby (Watts)", "v": "1.00"}, {"k": "Power off (Watts)", "v": "0.45"}]}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const all=G.flatMap(g=>g.items);
+const val=k=>(all.find(i=>i.k&&i.k.startsWith(k))||{}).v||"";
+
+const _t='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".15"/><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+$("groups").innerHTML=G.map(g=>`<details class="grp" open><summary>${esc(g.t)}</summary>${g.items.map(i=>i.h?`<h4>${esc(i.h)}</h4>`:`<div class="row"><span>${esc(i.k)}</span>${i.u?`<a href="${esc(i.u)}" target="_blank" rel="noopener">View URL</a>`:`<b>${esc(i.v)}</b>`}</div>`).join("")}</details>`).join("");
+
+const parts=[["Manufacturing (%)","#4472c4"],["Use (%)","#ed7d31"],["Transportation (%)","#a5a5a5"],["End of Life (%)","#ffc000"]].map(([k,c])=>[k,parseFloat(val(k.replace(" (%)","")))||0,c]);
+$("legend").innerHTML=parts.map(([n,,c])=>`<li><i style="background:${c}"></i>${esc(n)}</li>`).join("");
+const R=72,C=2*Math.PI*R;let off=0;
+$("donut").innerHTML=parts.map(([,p,c])=>{const len=C*p/100;const a=(off+len/2)/C*2*Math.PI-Math.PI/2;const s=`<circle cx="100" cy="100" r="${R}" fill="none" stroke="${c}" stroke-width="38" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"/>`+(p>=5?`<text x="${(100+R*Math.cos(a)).toFixed(1)}" y="${(100+R*Math.sin(a)+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${p.toFixed(2)}%</text>`:"");off+=len;return s}).join("");
+$("donut").setAttribute("aria-label",parts.map(([n,p])=>`${n} ${p.toFixed(2)}%`).join("，"));
+$("cf").textContent=val("Carbon Footprint");
+
+const B=[["Calculated Annual Typical Energy Consumption (Kwh/year)","Calculated Annual Typical Energy Consumption (Kwh/year)"],["Lowest Power State (Watts)","Lowest Power State (Watts)"],["Power Standby (Watts)","Power Standby (Watts)"],["Power off (Watts)","Power off (Watts)"]].map(([k,l])=>[l,val(k)]);
+const max=Math.max(...B.map(b=>parseFloat(b[1])||0));
+$("bars").innerHTML=B.map(([,v])=>`<div class="bar"><b>${esc(v)}</b><span style="height:${((parseFloat(v)||0)/max*82).toFixed(1)}%"></span></div>`).join("");
+$("blabels").innerHTML=B.map(([l])=>`<div>${esc(l)}</div>`).join("");
+}
+</script>
+</body>
+</html>
