@@ -69,21 +69,6 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offs
 </style>
 <section class="band" style="padding-top:24px"><div class="wrap">
   <div class="groups" id="groups"></div>
-  <div class="charts">
-    <div class="panel">
-      <h3>CARBON FOOTPRINT</h3>
-      <ul class="legend" id="legend"></ul>
-      <div class="donut">
-        <svg viewBox="0 0 200 200" id="donut" role="img"></svg>
-        <div class="total"><span class="fig" id="cf"></span>kgCO₂eq</div>
-      </div>
-    </div>
-    <div class="panel">
-      <h3>Power consumptions</h3>
-      <div class="bars" id="bars"></div>
-      <div class="blabels" id="blabels"></div>
-    </div>
-  </div>
 </div></section>
 
 <script>
@@ -98,17 +83,6 @@ const _t='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><ci
 
 $("groups").innerHTML=G.map(g=>`<details class="grp" open><summary>${esc(g.t)}</summary>${g.items.map(i=>i.h?`<h4>${esc(i.h)}</h4>`:`<div class="row"><span>${esc(i.k)}</span>${i.u?`<a href="${esc(i.u)}" target="_blank" rel="noopener">View URL</a>`:`<b>${esc(i.v)}</b>`}</div>`).join("")}</details>`).join("");
 
-const parts=[["Manufacturing (%)","#4472c4"],["Use (%)","#ed7d31"],["Transportation (%)","#a5a5a5"],["End of Life (%)","#ffc000"]].map(([k,c])=>[k,parseFloat(val(k.replace(" (%)","")))||0,c]);
-$("legend").innerHTML=parts.map(([n,,c])=>`<li><i style="background:${c}"></i>${esc(n)}</li>`).join("");
-const R=72,C=2*Math.PI*R;let off=0;
-$("donut").innerHTML=parts.map(([,p,c])=>{const len=C*p/100;const a=(off+len/2)/C*2*Math.PI-Math.PI/2;const s=`<circle cx="100" cy="100" r="${R}" fill="none" stroke="${c}" stroke-width="38" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"/>`+(p>=5?`<text x="${(100+R*Math.cos(a)).toFixed(1)}" y="${(100+R*Math.sin(a)+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${p.toFixed(2)}%</text>`:"");off+=len;return s}).join("");
-$("donut").setAttribute("aria-label",parts.map(([n,p])=>`${n} ${p.toFixed(2)}%`).join("，"));
-$("cf").textContent=val("Carbon Footprint");
-
-const B=[["Calculated Annual Typical Energy Consumption (Kwh/year)","Calculated Annual Typical Energy Consumption (Kwh/year)"],["Lowest Power State (Watts)","Lowest Power State (Watts)"],["Power Standby (Watts)","Power Standby (Watts)"],["Power off (Watts)","Power off (Watts)"]].map(([k,l])=>[l,val(k)]);
-const max=Math.max(...B.map(b=>parseFloat(b[1])||0));
-$("bars").innerHTML=B.map(([,v])=>`<div class="bar"><b>${esc(v)}</b><span style="height:${((parseFloat(v)||0)/max*82).toFixed(1)}%"></span></div>`).join("");
-$("blabels").innerHTML=B.map(([l])=>`<div>${esc(l)}</div>`).join("");
 }
 </script>
 </body>
